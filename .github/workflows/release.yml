@@ -7,7 +7,7 @@ on:
       version:
         description: Patch version (increase for each release)
         required: true
-        default: '0.1.0'
+        default: '0.2.0'
 permissions:
   contents: write
 jobs:
@@ -37,7 +37,7 @@ jobs:
       - name: Build and verify patch bundle
         env:
           AIRPLAY_JAVA_HOME: ${{ steps.java17.outputs.path }}
-          REQUESTED_VERSION: ${{ inputs.version || '0.1.0' }}
+          REQUESTED_VERSION: ${{ inputs.version || '0.2.0' }}
         run: python tools/build.py --version "$REQUESTED_VERSION"
       - uses: actions/upload-artifact@v7.0.2
         with:
@@ -46,7 +46,7 @@ jobs:
       - name: Publish downloadable patch
         env:
           GH_TOKEN: ${{ github.token }}
-          REQUESTED_VERSION: ${{ inputs.version || '0.1.0' }}
+          REQUESTED_VERSION: ${{ inputs.version || '0.2.0' }}
         run: |
           tag="v$REQUESTED_VERSION"
           if ! gh release view "$tag" >/dev/null 2>&1; then
