@@ -12,8 +12,11 @@ def jar(source,out):
  with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED) as z:
   for f in sorted(source.rglob('*.class')):z.write(f,f.relative_to(source).as_posix())
 def build():
- parser=argparse.ArgumentParser();parser.add_argument('--version',default='0.1.0');args=parser.parse_args()
- if not re.fullmatch(r'\d+\.\d+\.\d+(?:-[A-Za-z0-9.]+)?',args.version):raise SystemExit('Invalid version')
+ # Single source of truth: the VERSION file. Never takes a version from the command line,
+ # so a build can never be published under the wrong release number.
+ version=(ROOT/'VERSION').read_text(encoding='utf-8').strip()
+ if not re.fullmatch(r'\d+\.\d+\.\d+(?:-[A-Za-z0-9.]+)?',version):raise SystemExit('Invalid version in VERSION file')
+ args=argparse.Namespace(version=version)
  build=ROOT/'build';build.mkdir(exist_ok=True);dist=ROOT/'dist';dist.mkdir(exist_ok=True);cache=ROOT/'.cache';cache.mkdir(exist_ok=True)
  java=Path(os.environ.get('JAVA_HOME',''))/'bin';java17=Path(os.environ.get('AIRPLAY_JAVA_HOME',os.environ.get('JAVA_HOME','')))/'bin';exe='.exe' if os.name=='nt' else ''
  sdk=Path(os.environ.get('ANDROID_HOME',os.environ.get('ANDROID_SDK_ROOT','')));bt=sdk/'build-tools/34.0.0';api=sdk/'platforms/android-33/android.jar'

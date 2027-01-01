@@ -58,8 +58,10 @@ Requirements: Python 3.10+, JDK 21+ for the patch compiler, JDK 17 for the Andro
 # JAVA_HOME: JDK 21 or newer
 # AIRPLAY_JAVA_HOME: JDK 17
 # ANDROID_HOME: Android SDK
-python tools/build.py --version 0.2.0
+python tools/build.py
 ```
+
+The release version is read exclusively from the `VERSION` file at the repository root. To publish a new release, bump that file and update `RELEASE_NOTES.md`; the release workflow checks whether the tag or release `v<VERSION>` already exists and skips publishing if it does, so previous releases are never overwritten.
 
 Dependencies are downloaded from public repositories and verified against pinned SHA-256 checksums. Output is written to `dist/`. The build loads the generated artifact with Morphe to verify patch registration. No YouTube APK, private signing key or Google account is needed to build the bundle.
 
